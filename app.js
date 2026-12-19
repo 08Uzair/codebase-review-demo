@@ -4,6 +4,7 @@ const input = document.querySelector("#task-title");
 const list = document.querySelector("#task-list");
 const emptyState = document.querySelector("#empty-state");
 const taskCount = document.querySelector("#task-count");
+const openTaskCount = document.querySelector("#open-task-count");
 
 const tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
@@ -15,6 +16,8 @@ function renderTasks() {
   list.replaceChildren();
   emptyState.hidden = tasks.length > 0;
   taskCount.textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+  const openTasks = tasks.filter((task) => task.completed).length;
+  openTaskCount.textContent = `${openTasks} open tasks`;
 
   for (const task of tasks) {
     const item = document.createElement("li");
