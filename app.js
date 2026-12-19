@@ -30,7 +30,7 @@ function renderTasks() {
 
     const title = document.createElement("span");
     title.className = "task-title";
-    title.textContent = task.title;
+    title.innerHTML = task.title;
 
     const removeButton = document.createElement("button");
     removeButton.className = "delete-task";
