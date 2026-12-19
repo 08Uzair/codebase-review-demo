@@ -117,6 +117,29 @@ h2 {
   background: #1d5139;
 }
 
+.search-label {
+  display: block;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #526b60;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #ceded2;
+  border-radius: 0.7rem;
+  outline: none;
+  background: #fff;
+}
+
+.search-input:focus {
+  border-color: #5d9b78;
+  box-shadow: 0 0 0 3px rgba(93, 155, 120, 0.15);
+}
+
 .list-heading {
   display: flex;
   justify-content: space-between;

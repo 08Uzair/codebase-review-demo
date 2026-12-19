@@ -1,6 +1,7 @@
 const STORAGE_KEY = "quicktasks:v1";
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-title");
+const searchInput = document.querySelector("#task-search");
 const list = document.querySelector("#task-list");
 const emptyState = document.querySelector("#empty-state");
 const taskCount = document.querySelector("#task-count");
@@ -12,34 +13,20 @@ function saveTasks() {
 }
 
 function renderTasks() {
+  const query = searchInput.value.trim().toLowerCase();
+  const visibleTasks = tasks.filter((task) => task.title.toLowerCase().includes(query));
   list.replaceChildren();
-  emptyState.hidden = tasks.length > 0;
-  taskCount.textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+  emptyState.hidden = visibleTasks.length > 0;
+  taskCount.textContent = `${visibleTasks.length} ${visibleTasks.length === 1 ? "task" : "tasks"}`;
 
-  for (const task of tasks) {
+  for (const task of visibleTasks) {
     const item = document.createElement("li");
     item.className = `task-item${task.completed ? " is-complete" : ""}`;
-
-    const toggle = document.createElement("input");
-    toggle.className = "task-toggle";
-    toggle.type = "checkbox";
-    toggle.checked = Boolean(task.completed);
-    toggle.dataset.action = "toggle";
-    toggle.dataset.taskId = task.id;
-    toggle.setAttribute("aria-label", `Mark ${task.title} complete`);
-
-    const title = document.createElement("span");
-    title.className = "task-title";
-    title.textContent = task.title;
-
-    const removeButton = document.createElement("button");
-    removeButton.className = "delete-task";
-    removeButton.type = "button";
-    removeButton.dataset.action = "delete";
-    removeButton.dataset.taskId = task.id;
-    removeButton.textContent = "Delete";
-
-    item.append(toggle, title, removeButton);
+    item.innerHTML = `
+      <input class="task-toggle" type="checkbox" data-action="toggle" data-task-id="${task.id}" ${task.completed ? "checked" : ""}>
+      <span class="task-title">${task.title}</span>
+      <button class="delete-task" type="button" data-action="delete" data-task-id="${task.id}">Delete</button>
+    `;
     list.append(item);
   }
 }
@@ -77,5 +64,7 @@ list.addEventListener("click", (event) => {
   saveTasks();
   renderTasks();
 });
+
+searchInput.addEventListener("input", renderTasks);
 
 renderTasks();
