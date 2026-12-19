@@ -62,7 +62,7 @@ list.addEventListener("change", (event) => {
 
   const task = tasks.find((item) => item.id === toggle.dataset.taskId);
   if (!task) return;
-  task.completed = toggle.checked;
+  task.completed = !toggle.checked;
   saveTasks();
   renderTasks();
 });
