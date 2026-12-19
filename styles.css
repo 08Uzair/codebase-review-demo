@@ -125,7 +125,8 @@ h2 {
   border-bottom: 1px solid #e6eee8;
 }
 
-#task-count {
+#task-count,
+#open-task-count {
   margin: 0;
   color: #71867c;
   font-size: 0.8rem;
