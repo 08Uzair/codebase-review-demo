@@ -71,7 +71,7 @@ list.addEventListener("click", (event) => {
   const button = event.target.closest('button[data-action="delete"]');
   if (!button) return;
 
-  const index = tasks.findIndex((task) => task.id === button.dataset.taskId);
+  const index = Number(button.dataset.taskId);
   if (index < 0) return;
   tasks.splice(index, 1);
   saveTasks();
