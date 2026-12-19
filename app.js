@@ -46,7 +46,7 @@ function renderTasks() {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const title = input.value.trim();
+  const title = input.value;
   if (!title) return;
 
   tasks.unshift({ id: crypto.randomUUID(), title, completed: false });
