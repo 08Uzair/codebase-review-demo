@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small task board demo for testing code review.">
+    <title>QuickTasks · Code Review Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">CODEBASE INTELLIGENCE DEMO</p>
+        <h1>QuickTasks</h1>
+        <p class="intro">A simple task board with a few branches ready for code-review testing.</p>
+      </header>
+
+      <section class="task-card" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Your tasks</h2>
+        <form id="task-form" class="task-form">
+          <label for="task-title">Add a task</label>
+          <div class="form-row">
+            <input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Review the new feature" required>
+            <button type="submit">Add task</button>
+          </div>
+        </form>
+
+        <div class="list-heading">
+          <p id="task-count" aria-live="polite">0 tasks</p>
+        </div>
+        <p id="empty-state" class="empty-state">Nothing here yet. Add your first task above.</p>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+      </section>
+
+      <footer class="footer-note">Vanilla HTML, CSS, and JavaScript · No dependencies</footer>
+    </main>
+  </body>
+</html>
