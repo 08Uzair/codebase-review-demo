@@ -14,7 +14,8 @@ function saveTasks() {
 function renderTasks() {
   list.replaceChildren();
   emptyState.hidden = tasks.length > 0;
-  taskCount.textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+  const openCount = tasks.filter((task) => !task.completed).length;
+  taskCount.textContent = `${openCount} open · ${tasks.length} total`;
 
   for (const task of tasks) {
     const item = document.createElement("li");
